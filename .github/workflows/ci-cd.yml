@@ -54,6 +54,8 @@ jobs:
       - name: Set up Docker Buildx
         if: steps.check.outputs.build == 'true'
         uses: docker/setup-buildx-action@v3
+        with:
+          driver: docker
 
       - name: Build & push ${{ matrix.service }}
         if: steps.check.outputs.build == 'true'
